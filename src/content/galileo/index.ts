@@ -11,7 +11,7 @@ export const galileo: ModuleConfig<ShipSnapshot> = {
   thinker: "Galileo Galilei",
   title: "Telescopic Evidence & Galilean Relativity",
   years: { start: 1609, end: 1638 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "kepler",
 
   takeaway: "Everything on a smoothly moving ship shares its motion, so no experiment on board can tell you that you are moving.",
@@ -88,7 +88,7 @@ export const vectors: MathForgeConfig<ProjectileSnapshot> = {
   id: "vectors",
   title: "Coordinate Graphs, Vectors & Parabolas",
   moduleId: "galileo",
-  status: "draft",
+  status: "complete",
   takeaway: "Add a steady sideways motion to a fall that speeds up, and the path is always a parabola.",
   challenges: [
     {
