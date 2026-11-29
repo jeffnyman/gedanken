@@ -52,13 +52,9 @@ describe("discrete-sums challenges", () => {
 });
 
 describe("planck content", () => {
-  it("passes complete-status validation once marked complete", () => {
-    const complete = new Set(["planck", "discrete-sums"]);
-    const graph = {
-      modules: content.modules.map((m) => (complete.has(m.id) ? { ...m, status: "complete" as const } : m)),
-      mathForges: content.mathForges.map((f) => (complete.has(f.id) ? { ...f, status: "complete" as const } : f)),
-    };
-    expect(validateContent(graph)).toEqual([]);
+  it("is marked complete and passes complete-status validation", () => {
+    expect([planck.status, discreteSums.status]).toEqual(["complete", "complete"]);
+    expect(validateContent(content)).toEqual([]);
   });
 
   it("loads deep-dive prose from Markdown files", () => {

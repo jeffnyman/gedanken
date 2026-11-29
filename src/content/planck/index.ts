@@ -11,7 +11,7 @@ export const planck: ModuleConfig<PlanckSnapshot> = {
   thinker: "Max Planck",
   title: "The Ultraviolet Catastrophe & Energy Quanta",
   years: { start: 1900 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "einstein-special-relativity",
 
   takeaway:
@@ -87,7 +87,7 @@ export const discreteSums: MathForgeConfig<DiscreteSumsSnapshot> = {
   id: "discrete-sums",
   title: "Discrete Sums, Boltzmann Weighting & Average Energy",
   moduleId: "planck",
-  status: "draft",
+  status: "complete",
   takeaway:
     "Costly energies are exponentially rare, so when the smallest step costs far more than the typical energy, the average collapses toward zero.",
   challenges: [
