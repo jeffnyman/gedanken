@@ -3,6 +3,8 @@ import type { MathForgeId, ModuleId } from "../content/schema";
 import { CopernicusSimulation } from "./copernicus/CopernicusSimulation";
 import { LightClockSimulation } from "./einstein/LightClockSimulation";
 import { ShipSimulation } from "./galileo/ShipSimulation";
+import { KeplerSimulation } from "./kepler/KeplerSimulation";
+import { ConicsSimulation } from "./math-forge/ConicsSimulation";
 import { ProjectileSimulation } from "./math-forge/ProjectileSimulation";
 import { ElongationSimulation } from "./math-forge/ElongationSimulation";
 import { LorentzTriangleSimulation } from "./math-forge/LorentzTriangleSimulation";
@@ -17,6 +19,8 @@ export const simulations: Partial<Record<ModuleId | MathForgeId, ComponentType<S
   "circle-geometry": ElongationSimulation,
   galileo: ShipSimulation,
   vectors: ProjectileSimulation,
+  kepler: KeplerSimulation,
+  conics: ConicsSimulation,
   newton: CannonballSimulation,
   derivatives: SecantZoomSimulation,
   integrals: RiemannSimulation,
