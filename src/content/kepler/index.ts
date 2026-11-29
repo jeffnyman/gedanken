@@ -12,7 +12,7 @@ export const kepler: ModuleConfig<KeplerSnapshot> = {
   thinker: "Johannes Kepler",
   title: "Tycho's Data, Breaking the Circle & Elliptical Orbits",
   years: { start: 1609, end: 1619 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "newton",
 
   takeaway: "Mars travels on an ellipse with the Sun at one focus, moving fastest when it is closest to the Sun.",
@@ -94,7 +94,7 @@ export const conics: MathForgeConfig<ConicsSnapshot> = {
   id: "conics",
   title: "Conic Sections & Area Slicing",
   moduleId: "kepler",
-  status: "draft",
+  status: "complete",
   takeaway: "Every slice of a cone is a circle, ellipse, parabola, or hyperbola, and an orbit sweeps equal slices of area in equal times.",
   challenges: [
     {
