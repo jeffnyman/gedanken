@@ -101,6 +101,11 @@ export interface ModuleConfig<Snapshot = unknown> {
 
   /** Required when complete. Exactly one plain-English sentence. */
   readonly takeaway?: string;
+  /**
+   * Required when complete, except for the final module. One sentence on what
+   * this module established, shown as a catch-up note to learners who skip it.
+   */
+  readonly recap?: string;
   /** Required when complete. */
   readonly steps?: StepSummaries;
   /** Required when complete: 1–2 challenges. */

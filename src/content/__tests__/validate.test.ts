@@ -161,6 +161,21 @@ describe("validateContent: complete modules", () => {
     ]);
   });
 
+  it("requires a recap on complete modules except the final one", () => {
+    const modules = chain();
+    modules[1] = complete(modules[1]!, { cliffhangerResolvedBy: "newton" });
+    modules[2] = complete(modules[2]!);
+    const result = messages(graph(modules));
+    expect(result).toContain("galileo: complete module needs a recap");
+    expect(result).not.toContain("newton: complete module needs a recap");
+  });
+
+  it("rejects a multi-sentence recap", () => {
+    const modules = chain();
+    modules[0] = { ...modules[0]!, recap: "The Sun moved to the center. Mars still looped." };
+    expect(messages(graph(modules))).toContain("copernicus: recap must be exactly one sentence");
+  });
+
   it("rejects more than two challenges", () => {
     const modules = chain();
     const challenge = (id: string) => ({ id, goal: "Goal.", step: "experiment" as const, isComplete: () => true });

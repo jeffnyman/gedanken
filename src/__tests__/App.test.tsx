@@ -1,9 +1,16 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "../App";
+import { useAppStore } from "../state";
+import { STORAGE_KEY } from "../state/store";
 
+beforeEach(() => {
+  useAppStore.getState().resetProgress();
+});
 afterEach(cleanup);
+
+const catchUp = () => screen.queryByRole("complementary", { name: "Catch-up note" });
 
 describe("App shell", () => {
   it("boots straight into the first era with no formulas showing", () => {
@@ -12,11 +19,37 @@ describe("App shell", () => {
     expect(screen.getByRole("tab", { name: /The Puzzle/ }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getByRole("button", { name: "Under the Hood" }).getAttribute("aria-expanded")).toBe("false");
     expect(screen.queryByRole("dialog")).toBeNull();
+    expect(catchUp()).toBeNull();
   });
 
-  it("navigates to another era from the timeline", () => {
+  it("lets a learner jump ahead and shows a catch-up note for the skipped era", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /Planck/ }));
     expect(screen.getByRole("heading", { level: 2, name: /Max Planck/ })).toBeTruthy();
+    expect(catchUp()?.textContent).toContain("Faraday's Fields");
+  });
+
+  it("follows the catch-up note back to the skipped era", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Planck/ }));
+    fireEvent.click(screen.getByRole("button", { name: /See how/ }));
+    expect(screen.getByRole("heading", { level: 2, name: /James Clerk Maxwell/ })).toBeTruthy();
+  });
+
+  it("does not show the note again after it is dismissed", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Planck/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Dismiss/ }));
+    expect(catchUp()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Copernicus/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Planck/ }));
+    expect(catchUp()).toBeNull();
+  });
+
+  it("saves progress to localStorage", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Kepler/ }));
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}");
+    expect(saved.state.currentModuleId).toBe("kepler");
   });
 });

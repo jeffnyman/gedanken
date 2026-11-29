@@ -128,6 +128,9 @@ function checkModule(
   }
 
   checkTakeaway(module, issues);
+  if (module.recap !== undefined && !isOneSentence(module.recap)) {
+    add("recap must be exactly one sentence");
+  }
   checkChallenges(module, issues);
 
   const challengeIds = new Set((module.challenges ?? []).map((c) => c.id));
@@ -157,6 +160,7 @@ function checkModule(
 
   const isFinal = module.id === finalModuleId;
   if (module.takeaway === undefined) add("complete module needs a takeaway");
+  if (!isFinal && module.recap === undefined) add("complete module needs a recap");
   if (module.steps === undefined) {
     add("complete module needs step summaries");
   } else {
