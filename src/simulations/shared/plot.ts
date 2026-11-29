@@ -16,12 +16,20 @@ export interface PlotView {
   fromPx(px: number): number;
 }
 
-/** A graph area inside the canvas with room for axis labels. */
-export function plotView(size: CanvasSize, x: Range, y: Range): PlotView {
+/**
+ * A graph area inside the canvas with room for axis labels. Pass `region`
+ * to stack several graphs: each gets its own horizontal band of the canvas.
+ */
+export function plotView(
+  size: CanvasSize,
+  x: Range,
+  y: Range,
+  region?: { readonly top: number; readonly height: number },
+): PlotView {
   const left = 64;
-  const top = 24;
+  const top = (region?.top ?? 0) + 24;
   const width = Math.max(10, size.width - left - 24);
-  const height = Math.max(10, size.height - top - 52);
+  const height = Math.max(10, (region?.height ?? size.height) - 24 - 52);
   const sx = width / (x.max - x.min || 1);
   const sy = height / (y.max - y.min || 1);
   return {

@@ -6,6 +6,8 @@ import { ShipSimulation } from "./galileo/ShipSimulation";
 import { KeplerSimulation } from "./kepler/KeplerSimulation";
 import { FieldSimulation } from "./maxwell/FieldSimulation";
 import { WavesSimulation } from "./math-forge/WavesSimulation";
+import { BlackbodySimulation } from "./planck/BlackbodySimulation";
+import { DiscreteSumsSimulation } from "./math-forge/DiscreteSumsSimulation";
 import { ConicsSimulation } from "./math-forge/ConicsSimulation";
 import { ProjectileSimulation } from "./math-forge/ProjectileSimulation";
 import { ElongationSimulation } from "./math-forge/ElongationSimulation";
@@ -28,6 +30,8 @@ export const simulations: Partial<Record<ModuleId | MathForgeId, ComponentType<S
   integrals: RiemannSimulation,
   maxwell: FieldSimulation,
   waves: WavesSimulation,
+  planck: BlackbodySimulation,
+  "discrete-sums": DiscreteSumsSimulation,
   "einstein-special-relativity": LightClockSimulation,
   "lorentz-geometry": LorentzTriangleSimulation,
 };

@@ -25,3 +25,12 @@ describe("plotView", () => {
     expect(view.fromPx(view.toPx(1.25, 0).px)).toBeCloseTo(1.25, 12);
   });
 });
+
+describe("plotView regions", () => {
+  it("stacks graphs in separate bands", () => {
+    const upper = plotView({ width: 600, height: 600 }, { min: 0, max: 1 }, { min: 0, max: 1 }, { top: 0, height: 300 });
+    const lower = plotView({ width: 600, height: 600 }, { min: 0, max: 1 }, { min: 0, max: 1 }, { top: 300, height: 300 });
+    expect(upper.top + upper.height).toBeLessThanOrEqual(300);
+    expect(lower.top).toBeGreaterThanOrEqual(300);
+  });
+});
