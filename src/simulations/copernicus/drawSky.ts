@@ -190,6 +190,8 @@ function drawSkyBand(
     strokeWith(ctx, retro ? colors.failure : colors.moving, 2);
     const pa = toPx(a.longitude, a.latitude);
     const pb = toPx(b.longitude, b.latitude);
+    // Far from the window, longitudes wrap around the sky; never draw a segment across the band for that.
+    if (Math.abs(pb.x - pa.x) > bandWidth / 2) continue;
     line(ctx, pa.x, pa.y, pb.x, pb.y);
   }
   const now = skyPosition(planet, t);
