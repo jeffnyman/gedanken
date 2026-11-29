@@ -11,7 +11,7 @@ export const einsteinGeneralRelativity: ModuleConfig<GravitySnapshot> = {
   thinker: "Albert Einstein",
   title: "Gravity as Curved Spacetime",
   years: { start: 1915 },
-  status: "draft",
+  status: "complete",
   nextModuleId: null,
 
   takeaway: "Mass curves space and time, and everything, light included, follows the straightest path through that curved spacetime.",
@@ -89,7 +89,7 @@ export const curvature: MathForgeConfig<CurvatureSnapshot> = {
   id: "curvature",
   title: "Curved Space: Triangles on a Sphere",
   moduleId: "einstein-general-relativity",
-  status: "draft",
+  status: "complete",
   takeaway: "On a curved surface the angles of a triangle add up to more than 180°, so you can detect curvature without ever leaving the surface.",
   challenges: [
     {
