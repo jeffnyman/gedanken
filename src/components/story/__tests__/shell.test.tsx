@@ -103,6 +103,7 @@ describe("TimelineBar", () => {
         currentModuleId="kepler"
         visitedModuleIds={["copernicus", "kepler"]}
         completedModuleIds={["copernicus"]}
+        playableModuleIds={[]}
         onSelect={() => {}}
       />,
     );

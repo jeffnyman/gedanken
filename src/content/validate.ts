@@ -131,6 +131,9 @@ function checkModule(
   if (module.recap !== undefined && !isOneSentence(module.recap)) {
     add("recap must be exactly one sentence");
   }
+  if (module.opening !== undefined && !isOneSentence(module.opening)) {
+    add("opening must be exactly one sentence");
+  }
   checkChallenges(module, issues);
 
   const challengeIds = new Set((module.challenges ?? []).map((c) => c.id));

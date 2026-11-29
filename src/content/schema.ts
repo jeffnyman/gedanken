@@ -106,6 +106,11 @@ export interface ModuleConfig<Snapshot = unknown> {
    * this module established, shown as a catch-up note to learners who skip it.
    */
   readonly recap?: string;
+  /**
+   * Optional one-sentence bridge shown above the puzzle line on the puzzle
+   * step (e.g. special relativity's "1905, the miracle year" opening).
+   */
+  readonly opening?: string;
   /** Required when complete. */
   readonly steps?: StepSummaries;
   /** Required when complete: 1–2 challenges. */

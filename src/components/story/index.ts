@@ -7,3 +7,4 @@ export { UnderTheHoodMath } from "./UnderTheHoodMath";
 export { PlaybackControls } from "./PlaybackControls";
 export { CatchUpNote } from "./CatchUpNote";
 export { ResetProgress } from "./ResetProgress";
+export { ChallengeList } from "./ChallengeList";

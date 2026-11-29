@@ -25,6 +25,8 @@ export interface AppData {
   readonly dismissedRecapIds: readonly ModuleId[];
   /** Session-only. */
   readonly playbackMode: PlaybackMode;
+  /** Session-only. Incremented by Step Forward; simulations advance one fixed step per increment. */
+  readonly stepForwardRequests: number;
   readonly settings: {
     /** Under the Hood formulas are hidden by default (Rule 3). */
     readonly showFormulas: boolean;
@@ -39,6 +41,7 @@ export interface AppActions {
   completeChallenge(ownerId: string, challengeId: string): void;
   dismissRecap(id: ModuleId): void;
   setPlaybackMode(mode: PlaybackMode): void;
+  requestStepForward(): void;
   setShowFormulas(show: boolean): void;
   resetProgress(): void;
 }
@@ -46,7 +49,7 @@ export interface AppActions {
 export type AppState = AppData & AppActions;
 
 /** The subset of AppData written to storage. */
-export type PersistedProgress = Omit<AppData, "activeMathForgeId" | "playbackMode">;
+export type PersistedProgress = Omit<AppData, "activeMathForgeId" | "playbackMode" | "stepForwardRequests">;
 
 export const STORAGE_KEY = "gedanken-progress";
 export const STORAGE_VERSION = 1;
@@ -72,6 +75,7 @@ export const initialAppData = (firstModuleId: ModuleId): AppData => ({
   openedMathForgeIds: [],
   dismissedRecapIds: [],
   playbackMode: "playing",
+  stepForwardRequests: 0,
   settings: { showFormulas: false },
 });
 
@@ -142,6 +146,7 @@ export const createAppStore = (firstModuleId: ModuleId, options: AppStoreOptions
       set((state) => ({ completedChallengeKeys: addOnce(state.completedChallengeKeys, challengeKey(ownerId, challengeId)) })),
     dismissRecap: (id) => set((state) => ({ dismissedRecapIds: addOnce(state.dismissedRecapIds, id) })),
     setPlaybackMode: (mode) => set({ playbackMode: mode }),
+    requestStepForward: () => set((state) => ({ stepForwardRequests: state.stepForwardRequests + 1 })),
     setShowFormulas: (show) => set((state) => ({ settings: { ...state.settings, showFormulas: show } })),
     resetProgress: () => set({ ...initial }),
   });

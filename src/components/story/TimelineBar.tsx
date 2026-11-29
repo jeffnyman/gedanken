@@ -6,6 +6,8 @@ export interface TimelineBarProps {
   readonly currentModuleId: ModuleId;
   readonly visitedModuleIds: readonly ModuleId[];
   readonly completedModuleIds: readonly ModuleId[];
+  /** Modules with a playable simulation; others are labeled "coming soon". */
+  readonly playableModuleIds: readonly ModuleId[];
   readonly onSelect: (id: ModuleId) => void;
 }
 
@@ -17,7 +19,7 @@ function progressMark(completed: boolean, visited: boolean): { glyph: string; la
 }
 
 /** Chronological chain of thinkers. Every module is reachable; each puzzle stands on its own. */
-export function TimelineBar({ modules, currentModuleId, visitedModuleIds, completedModuleIds, onSelect }: TimelineBarProps) {
+export function TimelineBar({ modules, currentModuleId, visitedModuleIds, completedModuleIds, playableModuleIds, onSelect }: TimelineBarProps) {
   return (
     <nav aria-label="Timeline of thinkers" className="overflow-x-auto">
       <ol className="flex min-w-max items-stretch gap-1">
@@ -27,7 +29,7 @@ export function TimelineBar({ modules, currentModuleId, visitedModuleIds, comple
           const visited = completed || visitedModuleIds.includes(module.id);
           const mark = progressMark(completed, visited);
           const name = module.thinker.split(" ").at(-1) ?? module.thinker;
-          const draft = module.status === "draft";
+          const draft = !playableModuleIds.includes(module.id);
           return (
             <li key={module.id}>
               <button
