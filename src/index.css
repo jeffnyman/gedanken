@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Keep these values in sync with src/theme/tokens.ts (enforced by a unit test). */
+@theme {
+  --color-stationary: #38bdf8;
+  --color-moving: #fbbf24;
+  --color-light: #34d399;
+  --color-failure: #fb7185;
+
+  --color-observatory-950: #05070d;
+  --color-observatory-900: #0b1020;
+  --color-observatory-800: #141b30;
+  --color-observatory-700: #222b45;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-observatory-950 text-slate-100 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-stationary;
+  }
+}
