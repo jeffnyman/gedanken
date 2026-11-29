@@ -15,7 +15,7 @@ export const newton: ModuleConfig<CannonballSnapshot> = {
   thinker: "Isaac Newton",
   title: "Unifying Earth and Sky",
   years: { start: 1687 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "maxwell",
 
   takeaway: "The same gravity that pulls an apple down keeps the Moon falling around the Earth.",
@@ -90,7 +90,7 @@ export const derivatives: MathForgeConfig<SecantSnapshot> = {
   id: "derivatives",
   title: "Visual Calculus: Derivatives (Zooming into Tangents)",
   moduleId: "newton",
-  status: "draft",
+  status: "complete",
   takeaway: "Shrink the gap between two moments and the average speed settles on one number: the speed at a single instant.",
   challenges: [
     {
@@ -111,7 +111,7 @@ export const integrals: MathForgeConfig<RiemannSnapshot> = {
   id: "integrals",
   title: "Visual Calculus: Integrals (Slicing Areas)",
   moduleId: "newton",
-  status: "draft",
+  status: "complete",
   takeaway: "Slice a changing speed into thin strips, and their areas add up to the total distance traveled.",
   challenges: [
     {
