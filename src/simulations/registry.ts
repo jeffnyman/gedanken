@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import type { MathForgeId, ModuleId } from "../content/schema";
+import { CopernicusSimulation } from "./copernicus/CopernicusSimulation";
 import { LightClockSimulation } from "./einstein/LightClockSimulation";
+import { ElongationSimulation } from "./math-forge/ElongationSimulation";
 import { LorentzTriangleSimulation } from "./math-forge/LorentzTriangleSimulation";
 import { RiemannSimulation } from "./math-forge/RiemannSimulation";
 import { SecantZoomSimulation } from "./math-forge/SecantZoomSimulation";
@@ -9,6 +11,8 @@ import type { SimulationProps } from "./types";
 
 /** Simulations that exist so far, keyed by module or Math Forge id. */
 export const simulations: Partial<Record<ModuleId | MathForgeId, ComponentType<SimulationProps>>> = {
+  copernicus: CopernicusSimulation,
+  "circle-geometry": ElongationSimulation,
   newton: CannonballSimulation,
   derivatives: SecantZoomSimulation,
   integrals: RiemannSimulation,
