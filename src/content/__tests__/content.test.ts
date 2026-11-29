@@ -32,7 +32,7 @@ describe("authored content", () => {
       maxwell: ["waves"],
       planck: ["discrete-sums"],
       "einstein-special-relativity": ["lorentz-geometry"],
-      "einstein-general-relativity": [],
+      "einstein-general-relativity": ["curvature"],
     });
   });
 });

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { content, getMathForge, getModule, timeline } from "./content";
 import {
   CatchUpNote,
@@ -128,12 +129,20 @@ export function App() {
           </div>
 
           {Simulation ? (
-            <Simulation
-              key={owner.id}
-              step={state.activeStep}
-              showFormulas={state.settings.showFormulas}
-              onToggleFormulas={state.setShowFormulas}
-            />
+            <Suspense
+              fallback={
+                <div className="flex min-h-[24rem] items-center justify-center rounded-xl border border-observatory-800 bg-observatory-900 text-slate-500">
+                  Loading the simulation…
+                </div>
+              }
+            >
+              <Simulation
+                key={owner.id}
+                step={state.activeStep}
+                showFormulas={state.settings.showFormulas}
+                onToggleFormulas={state.setShowFormulas}
+              />
+            </Suspense>
           ) : (
             <div className="flex min-h-[24rem] flex-1 items-center justify-center rounded-xl border border-dashed border-observatory-700 bg-observatory-900 text-slate-500">
               {activeForge ? `Math Forge: ${activeForge.title} — coming soon` : "This era's simulation hasn't been built yet."}

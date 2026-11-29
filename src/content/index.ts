@@ -7,7 +7,7 @@ import { derivatives, integrals, newton } from "./newton";
 import { maxwell, waves } from "./maxwell";
 import { discreteSums, planck } from "./planck";
 import { einsteinSpecialRelativity, lorentzGeometry } from "./einstein/special-relativity";
-import { einsteinGeneralRelativity } from "./einstein/general-relativity";
+import { curvature, einsteinGeneralRelativity } from "./einstein/general-relativity";
 
 export const content: ContentGraph = {
   modules: [
@@ -29,6 +29,7 @@ export const content: ContentGraph = {
     waves,
     discreteSums,
     lorentzGeometry,
+    curvature,
   ],
 };
 

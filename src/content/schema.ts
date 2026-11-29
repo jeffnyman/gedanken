@@ -37,7 +37,8 @@ export type MathForgeId =
   | "integrals"
   | "waves"
   | "discrete-sums"
-  | "lorentz-geometry";
+  | "lorentz-geometry"
+  | "curvature";
 
 /** The three-step module arc (Rule 1). */
 export type StepId = "puzzle" | "experiment" | "breakthrough";

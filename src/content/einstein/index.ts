@@ -1,2 +1,2 @@
 export { einsteinSpecialRelativity, lorentzGeometry } from "./special-relativity";
-export { einsteinGeneralRelativity } from "./general-relativity";
+export { curvature, einsteinGeneralRelativity } from "./general-relativity";
