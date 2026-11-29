@@ -12,7 +12,7 @@ export const maxwell: ModuleConfig<MaxwellSnapshot> = {
   thinker: "James Clerk Maxwell",
   title: "Faraday's Fields & Light as an Electromagnetic Wave",
   years: { start: 1831, end: 1865 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "planck",
 
   takeaway: "A jiggled charge sends ripples through its electric and magnetic field at a fixed speed, and that speed is the speed of light.",
@@ -95,7 +95,7 @@ export const waves: MathForgeConfig<WavesSnapshot> = {
   id: "waves",
   title: "Waves, Frequency & Wavelength",
   moduleId: "maxwell",
-  status: "draft",
+  status: "complete",
   takeaway: "A wave's speed is its frequency times its wavelength, so at light's fixed speed, every wavelength has its own frequency.",
   challenges: [
     {
