@@ -26,7 +26,7 @@ describe("App shell", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /Planck/ }));
     expect(screen.getByRole("heading", { level: 2, name: /Max Planck/ })).toBeTruthy();
-    expect(catchUp()?.textContent).toContain("Faraday's Fields");
+    expect(catchUp()?.textContent).toContain("Previously: Maxwell showed that light is a wave");
   });
 
   it("follows the catch-up note back to the skipped era", () => {

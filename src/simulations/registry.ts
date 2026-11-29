@@ -4,6 +4,8 @@ import { CopernicusSimulation } from "./copernicus/CopernicusSimulation";
 import { LightClockSimulation } from "./einstein/LightClockSimulation";
 import { ShipSimulation } from "./galileo/ShipSimulation";
 import { KeplerSimulation } from "./kepler/KeplerSimulation";
+import { FieldSimulation } from "./maxwell/FieldSimulation";
+import { WavesSimulation } from "./math-forge/WavesSimulation";
 import { ConicsSimulation } from "./math-forge/ConicsSimulation";
 import { ProjectileSimulation } from "./math-forge/ProjectileSimulation";
 import { ElongationSimulation } from "./math-forge/ElongationSimulation";
@@ -24,6 +26,8 @@ export const simulations: Partial<Record<ModuleId | MathForgeId, ComponentType<S
   newton: CannonballSimulation,
   derivatives: SecantZoomSimulation,
   integrals: RiemannSimulation,
+  maxwell: FieldSimulation,
+  waves: WavesSimulation,
   "einstein-special-relativity": LightClockSimulation,
   "lorentz-geometry": LorentzTriangleSimulation,
 };
