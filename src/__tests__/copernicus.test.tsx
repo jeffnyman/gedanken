@@ -10,17 +10,21 @@ beforeEach(() => {
 afterEach(cleanup);
 
 const goToStep = (name: RegExp) => fireEvent.click(screen.getByRole("tab", { name }));
+const start = () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: /Start with Copernicus/ }));
+};
 
 describe("copernicus in the app", () => {
-  it("boots straight into the first era's simulation", () => {
-    render(<App />);
+  it("opens straight into the first era's simulation once started", () => {
+    start();
     expect(screen.getByRole("img", { name: /Sun at the center \(Copernicus\)/ })).toBeTruthy();
     expect(screen.getByText(/then stops, backs up, and moves on again/)).toBeTruthy();
     expect(screen.queryByText(/trick of perspective/)).toBeNull();
   });
 
   it("switches to Ptolemy's Earth-centered view and completes that challenge", () => {
-    render(<App />);
+    start();
     goToStep(/Breakthrough/);
     fireEvent.click(screen.getByRole("radio", { name: "Earth at the center (Ptolemy)" }));
     expect(screen.getByRole("img", { name: /Earth at the center \(Ptolemy\)/ })).toBeTruthy();
@@ -28,7 +32,7 @@ describe("copernicus in the app", () => {
   });
 
   it("offers the angle Math Forge at the breakthrough and finds Venus's greatest angle", () => {
-    render(<App />);
+    start();
     goToStep(/Breakthrough/);
     fireEvent.click(screen.getByRole("button", { name: /using only angles/ }));
     expect(screen.getByRole("heading", { level: 2, name: /Circle Geometry/ })).toBeTruthy();
@@ -39,7 +43,7 @@ describe("copernicus in the app", () => {
   });
 
   it("points the cliffhanger at Galileo", () => {
-    render(<App />);
+    start();
     goToStep(/Breakthrough/);
     expect(screen.getByText(/why don't we feel it moving/)).toBeTruthy();
     expect(screen.getByRole("button", { name: /Next: Galileo Galilei/ })).toBeTruthy();
