@@ -11,7 +11,7 @@ export const copernicus: ModuleConfig<CopernicusSnapshot> = {
   thinker: "Nicolaus Copernicus",
   title: "Shifting the Center & Retrograde Motion",
   years: { start: 1543 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "galileo",
 
   takeaway: "Put the Sun at the center, and Mars's backward loops become a trick of perspective as Earth overtakes it.",
@@ -81,7 +81,7 @@ export const circleGeometry: MathForgeConfig<ElongationSnapshot> = {
   id: "circle-geometry",
   title: "Circle Geometry & Angle Ratios",
   moduleId: "copernicus",
-  status: "draft",
+  status: "complete",
   takeaway: "At Venus's greatest angle from the Sun, a right triangle appears, and one ratio of its sides gives Venus's distance.",
   challenges: [
     {
