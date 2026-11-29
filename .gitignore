@@ -1,2 +1,8 @@
 CLAUDE.md
 AGENTS.md
+
+node_modules/
+dist/
+coverage/
+*.local
+.DS_Store
