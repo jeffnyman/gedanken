@@ -42,12 +42,10 @@ describe("lorentz-geometry challenge", () => {
 });
 
 describe("einstein-special-relativity content", () => {
-  it("passes complete-status validation once marked complete", () => {
-    const graph = {
-      modules: content.modules.map((m) => (m.id === "einstein-special-relativity" ? { ...m, status: "complete" as const } : m)),
-      mathForges: content.mathForges.map((f) => (f.id === "lorentz-geometry" ? { ...f, status: "complete" as const } : f)),
-    };
-    expect(validateContent(graph)).toEqual([]);
+  it("is marked complete and passes complete-status validation", () => {
+    expect(einsteinSpecialRelativity.status).toBe("complete");
+    expect(lorentzGeometry.status).toBe("complete");
+    expect(validateContent(content)).toEqual([]);
   });
 
   it("loads deep-dive prose from Markdown files", () => {

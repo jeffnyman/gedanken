@@ -14,7 +14,7 @@ export const einsteinSpecialRelativity: ModuleConfig<LightClockSnapshot> = {
   thinker: "Albert Einstein",
   title: "Constant Light Speed & Spacetime",
   years: { start: 1905 },
-  status: "draft",
+  status: "complete",
   nextModuleId: "einstein-general-relativity",
 
   takeaway: "If light moves at the same speed for everyone, a moving clock must tick slower.",
@@ -95,7 +95,7 @@ export const lorentzGeometry: MathForgeConfig<LorentzTriangleSnapshot> = {
   id: "lorentz-geometry",
   title: "Pythagorean Light-Clock Triangle & Lorentz Factor",
   moduleId: "einstein-special-relativity",
-  status: "draft",
+  status: "complete",
   takeaway: "Light's slanted path is the long side of a right triangle, so Pythagoras tells you exactly how much the clock slows.",
   challenges: [
     {
