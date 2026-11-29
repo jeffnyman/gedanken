@@ -2,6 +2,8 @@
 
 _Frames of Reference_
 
+**Try it:** [jeffnyman.github.io/gedanken](https://jeffnyman.github.io/gedanken/)
+
 **Gedanken** is German for "thoughts," as in _Gedankenexperiment_: the thought experiment. Physicists such as Ernst Mach wrote about thought experiments in the 1890s, and Einstein made the word famous by thinking his way to relativity, imagining himself riding alongside a beam of light, or falling freely from a rooftop.
 
 The subtitle has two meanings. A **frame of reference** is a core idea in physics, from Galileo's ship to Einstein's moving clocks. It is also what this project offers: a chance to see the world the way each thinker saw it, from inside their own moment in history.
@@ -37,6 +39,9 @@ npm install
 npm run dev        # start the app
 npm test           # run the test suite
 npm run build      # type-check and build for production
+npm run preview    # serve the production build locally, at /gedanken/
 ```
+
+Every merge to `main` is tested, built, and published to GitHub Pages automatically.
 
 Built with React, TypeScript, Vite, and Tailwind CSS. The simulations are drawn on HTML canvas, with Three.js for the final era.
