@@ -52,13 +52,9 @@ describe("circle-geometry challenge", () => {
 });
 
 describe("copernicus content", () => {
-  it("passes complete-status validation once marked complete", () => {
-    const complete = new Set(["copernicus", "circle-geometry"]);
-    const graph = {
-      modules: content.modules.map((m) => (complete.has(m.id) ? { ...m, status: "complete" as const } : m)),
-      mathForges: content.mathForges.map((f) => (complete.has(f.id) ? { ...f, status: "complete" as const } : f)),
-    };
-    expect(validateContent(graph)).toEqual([]);
+  it("is marked complete and passes complete-status validation", () => {
+    expect([copernicus.status, circleGeometry.status]).toEqual(["complete", "complete"]);
+    expect(validateContent(content)).toEqual([]);
   });
 
   it("loads deep-dive prose from Markdown files", () => {
