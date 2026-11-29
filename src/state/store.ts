@@ -64,9 +64,11 @@ export interface AppStoreOptions {
   readonly known: KnownIds;
   /** Where progress is saved. Omit for an unpersisted store. */
   readonly storage?: StateStorage;
+  /** How playback starts each session ("paused" when the device asks for reduced motion). */
+  readonly initialPlayback?: PlaybackMode;
 }
 
-export const initialAppData = (firstModuleId: ModuleId): AppData => ({
+export const initialAppData = (firstModuleId: ModuleId, playback: PlaybackMode = "playing"): AppData => ({
   currentModuleId: firstModuleId,
   activeStep: "puzzle",
   activeMathForgeId: null,
@@ -74,7 +76,7 @@ export const initialAppData = (firstModuleId: ModuleId): AppData => ({
   completedChallengeKeys: [],
   openedMathForgeIds: [],
   dismissedRecapIds: [],
-  playbackMode: "playing",
+  playbackMode: playback,
   stepForwardRequests: 0,
   settings: { showFormulas: false },
 });
@@ -128,7 +130,7 @@ export function migrateProgress(stored: unknown, version: number): unknown {
 }
 
 export const createAppStore = (firstModuleId: ModuleId, options: AppStoreOptions) => {
-  const initial = initialAppData(firstModuleId);
+  const initial = initialAppData(firstModuleId, options.initialPlayback ?? "playing");
 
   const actions = (set: (partial: Partial<AppData> | ((state: AppState) => Partial<AppData>)) => void): AppActions => ({
     goToModule: (id) =>
@@ -148,7 +150,9 @@ export const createAppStore = (firstModuleId: ModuleId, options: AppStoreOptions
     setPlaybackMode: (mode) => set({ playbackMode: mode }),
     requestStepForward: () => set((state) => ({ stepForwardRequests: state.stepForwardRequests + 1 })),
     setShowFormulas: (show) => set((state) => ({ settings: { ...state.settings, showFormulas: show } })),
-    resetProgress: () => set({ ...initial }),
+    // Playback is session-only, so resetting progress leaves it alone.
+    resetProgress: () =>
+      set((state) => ({ ...initial, playbackMode: state.playbackMode, stepForwardRequests: state.stepForwardRequests })),
   });
 
   if (options.storage === undefined) {

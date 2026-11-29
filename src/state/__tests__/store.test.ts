@@ -76,6 +76,18 @@ describe("app store", () => {
     expect(store.getState().completedChallengeKeys).toEqual(["newton/match-slope"]);
   });
 
+  it("can start paused, for devices set to reduce motion", () => {
+    expect(createAppStore("copernicus", { known, initialPlayback: "paused" }).getState().playbackMode).toBe("paused");
+    expect(createAppStore("copernicus", { known }).getState().playbackMode).toBe("playing");
+  });
+
+  it("resetProgress leaves session-only playback alone", () => {
+    const store = createAppStore("copernicus", { known, initialPlayback: "paused" });
+    store.getState().setPlaybackMode("slow-motion");
+    store.getState().resetProgress();
+    expect(store.getState().playbackMode).toBe("slow-motion");
+  });
+
   it("resetProgress returns to a fresh start", () => {
     const store = createAppStore("copernicus", { known });
     store.getState().goToModule("newton");
