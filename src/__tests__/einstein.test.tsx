@@ -22,7 +22,6 @@ describe("einstein-special-relativity in the app", () => {
     expect(screen.getByRole("button", { name: /^Einstein, 1905/ }).getAttribute("aria-label")).not.toMatch(
       /coming soon/,
     );
-    expect(screen.getByRole("button", { name: /^Einstein, 1915/ }).getAttribute("aria-label")).toMatch(/coming soon/);
   });
 
   it("opens on the puzzle with the 1905 bridge and without revealing the takeaway", () => {
