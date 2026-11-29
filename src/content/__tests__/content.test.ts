@@ -35,4 +35,9 @@ describe("authored content", () => {
       "einstein-general-relativity": ["curvature"],
     });
   });
+
+  it("has every module and Math Forge marked complete", () => {
+    const drafts = [...content.modules, ...content.mathForges].filter((item) => item.status !== "complete").map((item) => item.id);
+    expect(drafts).toEqual([]);
+  });
 });
