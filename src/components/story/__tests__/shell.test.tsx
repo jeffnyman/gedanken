@@ -2,9 +2,12 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ModuleConfig } from "../../../content/schema";
+import { CatchUpNote } from "../CatchUpNote";
 import { CliffhangerCard } from "../CliffhangerCard";
 import { DeepDiveReader } from "../DeepDiveReader";
+import { ResetProgress } from "../ResetProgress";
 import { StepController } from "../StepController";
+import { TimelineBar } from "../TimelineBar";
 import { UnderTheHoodMath } from "../UnderTheHoodMath";
 
 afterEach(cleanup);
@@ -84,5 +87,55 @@ describe("CliffhangerCard", () => {
   it("shows an open question for the final module", () => {
     render(<CliffhangerCard prompt="What happens inside a black hole?" onGoTo={() => {}} />);
     expect(screen.getByText("This question is still open.")).toBeTruthy();
+  });
+});
+
+describe("TimelineBar", () => {
+  it("marks progress with glyphs and screen-reader text, not color alone", () => {
+    const modules = [
+      module("copernicus", "Nicolaus Copernicus", 1543),
+      module("galileo", "Galileo Galilei", 1609),
+      module("kepler", "Johannes Kepler", 1609),
+    ];
+    render(
+      <TimelineBar
+        modules={modules}
+        currentModuleId="kepler"
+        visitedModuleIds={["copernicus", "kepler"]}
+        completedModuleIds={["copernicus"]}
+        onSelect={() => {}}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Copernicus, 1543, completed, coming soon" }).textContent).toContain("✓");
+    expect(screen.getByRole("button", { name: "Galilei, 1609, not yet visited, coming soon" }).textContent).toContain("○");
+    expect(screen.getByRole("button", { name: "Kepler, 1609, visited, coming soon" }).getAttribute("aria-current")).toBe("step");
+  });
+});
+
+describe("CatchUpNote", () => {
+  it("offers to visit the skipped module or dismiss the note", () => {
+    const onVisit = vi.fn();
+    const onDismiss = vi.fn();
+    const maxwell = module("maxwell", "James Clerk Maxwell", 1865);
+    render(<CatchUpNote module={maxwell} text="Light is a wave." onVisit={onVisit} onDismiss={onDismiss} />);
+    expect(screen.getByRole("complementary", { name: "Catch-up note" }).textContent).toContain("Previously: Light is a wave.");
+    fireEvent.click(screen.getByRole("button", { name: /See how/ }));
+    expect(onVisit).toHaveBeenCalledWith(maxwell);
+    fireEvent.click(screen.getByRole("button", { name: /Dismiss/ }));
+    expect(onDismiss).toHaveBeenCalledWith(maxwell);
+  });
+});
+
+describe("ResetProgress", () => {
+  it("requires confirmation before resetting", () => {
+    const onReset = vi.fn();
+    render(<ResetProgress onReset={onReset} />);
+    fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    expect(onReset).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByRole("button", { name: "Reset progress" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    fireEvent.click(screen.getByRole("button", { name: "Yes, reset" }));
+    expect(onReset).toHaveBeenCalledOnce();
   });
 });
