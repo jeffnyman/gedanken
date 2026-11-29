@@ -11,6 +11,7 @@ import {
   StepController,
   TimelineBar,
   UnderTheHoodMath,
+  Welcome,
 } from "./components/story";
 import { formatYears } from "./components/story/formatYears";
 import { hasSimulation, simulations } from "./simulations/registry";
@@ -19,6 +20,7 @@ import { isModuleCompleted, recapText, skippedPredecessor } from "./state/progre
 import { challengeKey } from "./state/progress";
 
 const STEP_PANEL_ID = "module-step-panel";
+const first = timeline[0]!;
 const playableModuleIds = timeline.filter((m) => hasSimulation(m.id)).map((m) => m.id);
 
 const secondaryButton =
@@ -60,19 +62,25 @@ export function App() {
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-observatory-800 px-4 py-3">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-slate-50">Gedanken</h1>
-          <p className="text-xs text-slate-400">Frames of Reference</p>
+          {/* On the welcome screen the subtitle is the main heading, so it isn't repeated here. */}
+          {state.started ? <p className="text-xs text-slate-400">Frames of Reference</p> : null}
         </div>
         <TimelineBar
           modules={timeline}
-          currentModuleId={state.currentModuleId}
+          currentModuleId={state.started ? state.currentModuleId : undefined}
           visitedModuleIds={state.visitedModuleIds}
           completedModuleIds={completedModuleIds}
           playableModuleIds={playableModuleIds}
           onSelect={state.goToModule}
         />
-        <ResetProgress onReset={state.resetProgress} />
+        {state.started ? <ResetProgress onReset={state.resetProgress} /> : null}
       </header>
 
+      {!state.started ? (
+        <main className="flex flex-1 flex-col">
+          <Welcome first={first} onStart={(m) => state.goToModule(m.id)} />
+        </main>
+      ) : (
       <main className="flex flex-1 flex-col gap-4 p-4">
         {activeForge ? (
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -214,6 +222,7 @@ export function App() {
           )}
         </footer>
       </main>
+      )}
     </div>
   );
 }

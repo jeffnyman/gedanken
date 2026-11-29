@@ -3,7 +3,8 @@ import { formatYears } from "./formatYears";
 
 export interface TimelineBarProps {
   readonly modules: readonly ModuleConfig[];
-  readonly currentModuleId: ModuleId;
+  /** Omitted on the welcome screen, before any era is open. */
+  readonly currentModuleId: ModuleId | undefined;
   readonly visitedModuleIds: readonly ModuleId[];
   readonly completedModuleIds: readonly ModuleId[];
   /** Modules with a playable simulation; others are labeled "coming soon". */

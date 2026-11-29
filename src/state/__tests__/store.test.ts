@@ -50,7 +50,7 @@ describe("app store", () => {
     const state = store.getState();
     expect(state.activeStep).toBe("puzzle");
     expect(state.activeMathForgeId).toBeNull();
-    expect(state.visitedModuleIds).toEqual(["copernicus", "galileo"]);
+    expect(state.visitedModuleIds).toEqual(["galileo"]);
   });
 
   it("records visited modules, opened Math Forges, and dismissals once", () => {
@@ -64,9 +64,22 @@ describe("app store", () => {
     s().openMathForge("derivatives");
     s().dismissRecap("copernicus");
     s().dismissRecap("copernicus");
-    expect(s().visitedModuleIds).toEqual(["copernicus", "galileo"]);
+    expect(s().visitedModuleIds).toEqual(["galileo", "copernicus"]);
     expect(s().openedMathForgeIds).toEqual(["derivatives"]);
     expect(s().dismissedRecapIds).toEqual(["copernicus"]);
+  });
+
+  it("starts on the welcome screen with nothing visited", () => {
+    const state = createAppStore("copernicus", { known }).getState();
+    expect(state.started).toBe(false);
+    expect(state.visitedModuleIds).toEqual([]);
+  });
+
+  it("opening any era starts the journey", () => {
+    const store = createAppStore("copernicus", { known });
+    store.getState().goToModule("kepler");
+    expect(store.getState().started).toBe(true);
+    expect(store.getState().visitedModuleIds).toEqual(["kepler"]);
   });
 
   it("records challenge completion idempotently", () => {
@@ -94,10 +107,11 @@ describe("app store", () => {
     store.getState().completeChallenge("newton", "match-slope");
     store.getState().setShowFormulas(true);
     store.getState().resetProgress();
-    const { currentModuleId, visitedModuleIds, completedChallengeKeys, settings } = store.getState();
-    expect({ currentModuleId, visitedModuleIds, completedChallengeKeys, settings }).toEqual({
+    const { currentModuleId, visitedModuleIds, started, completedChallengeKeys, settings } = store.getState();
+    expect({ currentModuleId, visitedModuleIds, started, completedChallengeKeys, settings }).toEqual({
       currentModuleId: "copernicus",
-      visitedModuleIds: ["copernicus"],
+      visitedModuleIds: [],
+      started: false,
       completedChallengeKeys: [],
       settings: { showFormulas: false },
     });
@@ -130,7 +144,8 @@ describe("persistence", () => {
     const second = createAppStore("copernicus", { known, storage }).getState();
     expect(second.currentModuleId).toBe("newton");
     expect(second.activeStep).toBe("experiment");
-    expect(second.visitedModuleIds).toEqual(["copernicus", "newton"]);
+    expect(second.visitedModuleIds).toEqual(["newton"]);
+    expect(second.started).toBe(true);
     expect(second.completedChallengeKeys).toEqual(["newton/match-slope"]);
     expect(second.playbackMode).toBe("playing");
     expect(second.activeMathForgeId).toBeNull();
@@ -174,8 +189,19 @@ describe("sanitizeProgress", () => {
   it.each([null, undefined, 42, "text", []])("falls back to initial progress for %j", (value) => {
     const result = sanitizeProgress(value, known, initial);
     expect(result.currentModuleId).toBe("copernicus");
-    expect(result.visitedModuleIds).toEqual(["copernicus"]);
+    expect(result.visitedModuleIds).toEqual([]);
+    expect(result.started).toBe(false);
     expect(result.settings.showFormulas).toBe(false);
+  });
+
+  it("treats progress saved before the welcome screen existed as already started", () => {
+    const result = sanitizeProgress({ currentModuleId: "galileo", visitedModuleIds: ["copernicus", "galileo"] }, known, initial);
+    expect(result.started).toBe(true);
+    expect(result.visitedModuleIds).toEqual(["copernicus", "galileo"]);
+  });
+
+  it("keeps a saved, not-yet-started state on the welcome screen", () => {
+    expect(sanitizeProgress({ started: false, visitedModuleIds: [] }, known, initial).started).toBe(false);
   });
 
   it("rejects an unknown step and wrongly typed fields", () => {
@@ -185,7 +211,7 @@ describe("sanitizeProgress", () => {
       initial,
     );
     expect(result.activeStep).toBe("puzzle");
-    expect(result.visitedModuleIds).toEqual(["copernicus"]);
+    expect(result.visitedModuleIds).toEqual([]);
     expect(result.settings.showFormulas).toBe(false);
   });
 });

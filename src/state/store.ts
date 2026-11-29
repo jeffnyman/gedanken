@@ -17,6 +17,8 @@ export interface AppData {
   /** The Math Forge side quest currently open, if any. Session-only. */
   readonly activeMathForgeId: MathForgeId | null;
   readonly visitedModuleIds: readonly ModuleId[];
+  /** False until the learner starts from the welcome screen (or opens any era). */
+  readonly started: boolean;
   /** Completed challenges, keyed as "<ownerId>/<challengeId>". */
   readonly completedChallengeKeys: readonly string[];
   /** Math Forges the learner has opened at least once; they can be reopened anytime. */
@@ -72,7 +74,8 @@ export const initialAppData = (firstModuleId: ModuleId, playback: PlaybackMode =
   currentModuleId: firstModuleId,
   activeStep: "puzzle",
   activeMathForgeId: null,
-  visitedModuleIds: [firstModuleId],
+  visitedModuleIds: [],
+  started: false,
   completedChallengeKeys: [],
   openedMathForgeIds: [],
   dismissedRecapIds: [],
@@ -106,10 +109,15 @@ export function sanitizeProgress(stored: unknown, known: KnownIds, initial: AppD
   const activeStep = STEP_ORDER.includes(s.activeStep as StepId) ? (s.activeStep as StepId) : initial.activeStep;
   const settings = (typeof s.settings === "object" && s.settings !== null ? s.settings : {}) as Record<string, unknown>;
 
+  // Progress saved before the welcome screen existed has no `started` flag; any visited era means they had started.
+  const visited = modules(s.visitedModuleIds);
+  const started = s.started === true || visited.length > 0;
+
   return {
     currentModuleId,
     activeStep,
-    visitedModuleIds: addOnce(modules(s.visitedModuleIds), currentModuleId),
+    visitedModuleIds: started ? addOnce(visited, currentModuleId) : visited,
+    started,
     completedChallengeKeys: isStringArray(s.completedChallengeKeys)
       ? s.completedChallengeKeys.filter((key) => moduleIds.has(key.split("/")[0] ?? "") || forgeIds.has(key.split("/")[0] ?? ""))
       : [],
@@ -136,6 +144,7 @@ export const createAppStore = (firstModuleId: ModuleId, options: AppStoreOptions
     goToModule: (id) =>
       set((state) => ({
         currentModuleId: id,
+        started: true,
         activeStep: "puzzle",
         activeMathForgeId: null,
         visitedModuleIds: addOnce(state.visitedModuleIds, id),
@@ -169,6 +178,7 @@ export const createAppStore = (firstModuleId: ModuleId, options: AppStoreOptions
         currentModuleId: state.currentModuleId,
         activeStep: state.activeStep,
         visitedModuleIds: state.visitedModuleIds,
+        started: state.started,
         completedChallengeKeys: state.completedChallengeKeys,
         openedMathForgeIds: state.openedMathForgeIds,
         dismissedRecapIds: state.dismissedRecapIds,
