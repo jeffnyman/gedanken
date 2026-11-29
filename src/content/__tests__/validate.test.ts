@@ -170,6 +170,12 @@ describe("validateContent: complete modules", () => {
     expect(result).not.toContain("newton: complete module needs a recap");
   });
 
+  it("rejects a multi-sentence opening", () => {
+    const modules = chain();
+    modules[0] = { ...modules[0]!, opening: "It is 1543. A book appears." };
+    expect(messages(graph(modules))).toContain("copernicus: opening must be exactly one sentence");
+  });
+
   it("rejects a multi-sentence recap", () => {
     const modules = chain();
     modules[0] = { ...modules[0]!, recap: "The Sun moved to the center. Mars still looped." };

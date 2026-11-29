@@ -4,11 +4,13 @@ export interface MathForgePromptProps {
   readonly forge: MathForgeConfig;
   /** The physical bottleneck, phrased as a question. */
   readonly bottleneck: string;
+  /** False until the side quest has a playable simulation. */
+  readonly available: boolean;
   readonly onOpen: (forge: MathForgeConfig) => void;
 }
 
 /** Optional side-quest badge, shown only at an authored trigger point (Rule 2). */
-export function MathForgePrompt({ forge, bottleneck, onOpen }: MathForgePromptProps) {
+export function MathForgePrompt({ forge, bottleneck, available, onOpen }: MathForgePromptProps) {
   return (
     <button
       type="button"
@@ -20,7 +22,7 @@ export function MathForgePrompt({ forge, bottleneck, onOpen }: MathForgePromptPr
         <span className="block text-slate-200">{bottleneck}</span>
         <span className="block text-xs text-slate-400">
           Optional Math Forge: {forge.title}
-          {forge.status === "draft" ? " (coming soon)" : null}
+          {available ? null : " (coming soon)"}
         </span>
       </span>
     </button>
