@@ -1,4 +1,5 @@
 import { content, timeline } from "../content";
+import { onReducedMotionChange, prefersReducedMotion } from "./motion";
 import { createAppStore } from "./store";
 
 const first = timeline[0];
@@ -21,4 +22,11 @@ export const useAppStore = createAppStore(first.id, {
     mathForges: content.mathForges.map((f) => f.id),
   },
   ...(storage ? { storage } : {}),
+  // Respect the device's reduced-motion setting: start paused, so nothing moves until the learner presses Play.
+  initialPlayback: prefersReducedMotion() ? "paused" : "playing",
+});
+
+// If the setting is switched on mid-session, pause. Switching it off never starts motion by itself.
+onReducedMotionChange((reduce) => {
+  if (reduce) useAppStore.getState().setPlaybackMode("paused");
 });

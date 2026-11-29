@@ -1,4 +1,5 @@
 import type { PlaybackMode } from "../../simulations/shared/playback";
+import { useReducedMotion } from "./useReducedMotion";
 
 export interface PlaybackControlsProps {
   readonly mode: PlaybackMode;
@@ -13,8 +14,9 @@ const buttonClass =
 /** Pause, Slow-Motion (0.25x), and Step Forward for every time-evolving simulation. */
 export function PlaybackControls({ mode, onModeChange, onStepForward }: PlaybackControlsProps) {
   const paused = mode === "paused";
+  const reducedMotion = useReducedMotion();
   return (
-    <div role="group" aria-label="Playback" className="flex flex-wrap gap-2">
+    <div role="group" aria-label="Playback" className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         className={buttonClass}
@@ -34,6 +36,11 @@ export function PlaybackControls({ mode, onModeChange, onStepForward }: Playback
       <button type="button" className={buttonClass} disabled={!paused} onClick={onStepForward}>
         ⏭ Step forward
       </button>
+      {reducedMotion && paused ? (
+        <p className="text-xs text-slate-400">
+          Paused because your device is set to reduce motion. Press Play, or step one frame at a time.
+        </p>
+      ) : null}
     </div>
   );
 }
